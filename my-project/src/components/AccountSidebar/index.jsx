@@ -1,7 +1,7 @@
 import Button from '@mui/material/Button';
 import React, { useContext, useEffect, useState } from 'react'
 import { FaCloudUploadAlt, FaRegUser } from 'react-icons/fa';
-import { IoIosLogOut, IoMdHeartEmpty } from 'react-icons/io';
+import { IoIosLogOut } from 'react-icons/io';
 import { IoBagCheckOutline } from 'react-icons/io5';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { MyContext } from '../../App';
@@ -10,6 +10,8 @@ import {  fetchDataFromApi, uploadImage } from '../../utils/api';
 import { LuMapPinCheck } from 'react-icons/lu';
 import Skeleton from '@mui/material/Skeleton';
 import SkeletonHandoff from '../skeleton/SkeletonHandoff';
+import LiquidHeart from '../LiquidHeart';
+import useWishlistPulse from '../LiquidHeart/useWishlistPulse';
 
 const AccountSidebar  = () => {
 
@@ -18,6 +20,7 @@ const AccountSidebar  = () => {
 
     const context = useContext(MyContext);
     const history = useNavigate();
+    const justLiked = useWishlistPulse(context?.myListData?.length ?? 0);
 
     useEffect(() => {
         const userAvtar = [];
@@ -174,10 +177,12 @@ const AccountSidebar  = () => {
                         <li className='w-full'>
                             <NavLink to="/my-list" exact={true} activeClassName="isActive"
                             className="relative">
-                            <Button className='w-full !text-left !px-5 !py-2 !justify-start !capitalize !text-[rgba(0,0,0,0.8)] !rounded-none flex items-center gap-2'>
-                                <IoMdHeartEmpty className='text-[17px]' /> 
-                                My List
-                            </Button>
+                            {({ isActive }) => (
+                                <Button className='w-full !text-left !px-5 !py-2 !justify-start !capitalize !text-[rgba(0,0,0,0.8)] !rounded-none flex items-center gap-2'>
+                                    <LiquidHeart filled={isActive || justLiked} size={17} /> 
+                                    My List
+                                </Button>
+                            )}
                             </NavLink>
                         </li>
 

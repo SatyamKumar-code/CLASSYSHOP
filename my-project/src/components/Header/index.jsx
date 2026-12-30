@@ -1,12 +1,12 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import Search from '../Search';
 import Badge from '@mui/material/Badge';
 import { styled } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { IoBagCheckOutline } from "react-icons/io5";
-import { FaRegHeart, FaRegUser } from "react-icons/fa";
+import { FaRegUser } from "react-icons/fa";
 import Tooltip from '@mui/material/Tooltip';
 import Navigation from './Navigation';
 import { MyContext } from '../../App';
@@ -17,6 +17,8 @@ import MenuItem from '@mui/material/MenuItem';
 import { IoIosLogOut, IoMdHeartEmpty } from 'react-icons/io';
 import { fetchDataFromApi } from '../../utils/api';
 import { HiOutlineMenu } from 'react-icons/hi';
+import LiquidHeart from '../LiquidHeart';
+import useWishlistPulse from '../LiquidHeart/useWishlistPulse';
 
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
@@ -33,6 +35,9 @@ const Header = () => {
 
     const context = useContext(MyContext);
     const history = useNavigate(); 
+    const location = useLocation();
+    const justLiked = useWishlistPulse(context?.myListData?.length ?? 0);
+    const isOnMyListPage = location.pathname === '/my-list';
 
     const [anchorEl, setAnchorEl] = useState(null);
     const open = Boolean(anchorEl);
@@ -227,7 +232,7 @@ const Header = () => {
                                         <Link to="/my-list">
                                             <IconButton aria-label="cart" className='magnetic-btn'>
                                                 <StyledBadge badgeContent={context?.myListData?.length !== 0 ? context?.myListData?.length : 0} color="secondary">
-                                                    <FaRegHeart />
+                                                    <LiquidHeart filled={isOnMyListPage || justLiked} size={20} />
                                                 </StyledBadge>
                                             </IconButton>
                                         </Link>

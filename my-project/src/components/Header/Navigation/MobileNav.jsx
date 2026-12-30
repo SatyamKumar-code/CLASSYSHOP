@@ -1,40 +1,18 @@
 import Button from '@mui/material/Button'
-import React, { useContext, useEffect, useRef, useState } from 'react'
+import React, { useContext, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { MdOutlineFilterAlt } from 'react-icons/md'
 import { MyContext } from '../../../App'
 import { useLocation } from 'react-router-dom'
 import LiquidIcon from '../../LiquidIcon'
+import useWishlistPulse from '../../LiquidHeart/useWishlistPulse'
 
 const MobileNav = () => {
 
   const context = useContext(MyContext);
 
   const location = useLocation();
-  const wishlistCount = context?.myListData?.length ?? 0;
-  const [justLiked, setJustLiked] = useState(false);
-  const prevCountRef = useRef(wishlistCount);
-  const readyRef = useRef(false);
-
-  useEffect(() => {
-      const t = setTimeout(() => {
-          readyRef.current = true;
-      }, 1000);
-      return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-      const prev = prevCountRef.current;
-      prevCountRef.current = wishlistCount;
-      if (!readyRef.current || wishlistCount <= prev) return;
-
-      const startTimer = setTimeout(() => setJustLiked(true), 0);
-      const endTimer = setTimeout(() => setJustLiked(false), 1200);
-      return () => {
-          clearTimeout(startTimer);
-          clearTimeout(endTimer);
-      };
-  }, [wishlistCount]);
+  const justLiked = useWishlistPulse(context?.myListData?.length ?? 0);
 
     useEffect(() => {
         if (location.pathname === "/products") {
