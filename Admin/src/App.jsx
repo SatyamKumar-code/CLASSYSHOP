@@ -17,6 +17,7 @@ import HomeSliderBanners from './Pages/HomeSliderBanners'
 import CategoryList from './Pages/Categegory'
 import SubCategoryList from './Pages/Categegory/subCatList'
 import Users from './Pages/Users'
+import UserProfile from './Pages/Users/userProfile'
 import Orders from './Pages/Orders'
 import ForgotPassword from './Pages/ForgotPassword'
 import VerifyAccount from './Pages/VerifyAccount'
@@ -286,6 +287,25 @@ function App() {
               </div>
               <div className={`contentRight py-4 px-5 ${isSidebarOpen === false ? 'w-[100%]' : 'w-[82%]'} transition-all duration-300`}>
                 <Users />
+              </div>
+            </div>
+          </section>
+        </ProtectedRoute>
+      ),
+    },
+    {
+      path: '/user-profile',
+      exaxt: true,
+      element: (
+        <ProtectedRoute>
+          <section className='main'>
+            <Header />
+            <div className='contentMain flex'>
+              <div className={`overflow-hidden sidebarWrapper ${isSidebarOpen === true ? 'w-[18%]' : 'w-[0%] opacity-0'} transition-all duration-300`}>
+                <Sidebar />
+              </div>
+              <div className={`contentRight py-4 px-5 ${isSidebarOpen === false ? 'w-[100%]' : 'w-[82%]'} transition-all duration-300`}>
+                <UserProfile />
               </div>
             </div>
           </section>
