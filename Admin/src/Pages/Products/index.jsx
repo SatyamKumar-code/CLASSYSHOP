@@ -26,6 +26,7 @@ import 'react-lazy-load-image-component/src/effects/blur.css';
 import TableSkeleton from '../../Components/Skeleton/TableSkeleton';
 import useHandoffState from '../../Components/Skeleton/useHandoffState';
 import Rating from '@mui/material/Rating';
+import HoldToConfirmButton from '../../Components/HoldToConfirmButton';
 
 
 
@@ -261,9 +262,16 @@ const Products = () => {
                 <h2 className='text-[18px] font-[600]'>Products</h2>
                 <div className='col w-[45%] ml-auto flex items-center gap-3 justify-end'>
                     {sortedIds?.length !== 0 && (
-                        <Button variant='contained' className='btn-sm' size='small' color='error' onClick={deleteMultipleProduct}>
+                        <HoldToConfirmButton
+                            variant="bar"
+                            color="error"
+                            className="btn-sm"
+                            size="small"
+                            tooltip={`Hold to delete ${sortedIds?.length} selected`}
+                            onConfirm={deleteMultipleProduct}
+                        >
                             Delete({sortedIds?.length})
-                        </Button>
+                        </HoldToConfirmButton>
                     )}
                     <Button className='btn-blue text-white! btn-sm' onClick={() => context.setIsOpenFullScreenPanel({ open: true, model: 'Add Product' })}>
                         Add Product
@@ -455,11 +463,13 @@ const Products = () => {
                                                             <FaRegEye className='text-[rgba(0,0,0,0.7)] text-[18px]' />
                                                         </Button>
                                                     </Link>
-                                                    <Button className='w-[35px]! h-[35px]! min-w-[35px]! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.2)]! rounded-full! hover:bg-[#f1f1f1]!'
-                                                        onClick={() => deleteProduct(product?._id)}
+                                                    <HoldToConfirmButton
+                                                        className='w-[35px]! h-[35px]! min-w-[35px]! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.2)]! rounded-full! hover:bg-[#f1f1f1]!'
+                                                        tooltip='Hold to delete product'
+                                                        onConfirm={() => deleteProduct(product?._id)}
                                                     >
                                                         <GoTrash className='text-[rgba(0,0,0,0.7)] text-[20px]' />
-                                                    </Button>
+                                                    </HoldToConfirmButton>
                                                 </div>
                                             </TableCell>
                                         </TableRow>

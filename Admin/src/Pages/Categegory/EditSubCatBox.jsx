@@ -7,6 +7,7 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import CircularProgress from '@mui/material/CircularProgress';
 import { deleteData, editData } from '../../utils/api';
+import HoldToConfirmButton from '../../Components/HoldToConfirmButton';
 
 const EditSubCatBox = (props) => {
 
@@ -148,11 +149,13 @@ const EditSubCatBox = (props) => {
                         >
                             <MdOutlineModeEdit />
                         </Button>
-                        <Button className='min-w-[35px]! !w-[35px] h-[35px]! rounded-full! text-black!'
-                            onClick={() => deleteCat(props?.id)}
+                        <HoldToConfirmButton
+                            className='min-w-[35px]! !w-[35px] h-[35px]! rounded-full! text-black!'
+                            tooltip='Hold to delete sub category'
+                            onConfirm={() => deleteCat(props?.id)}
                         >
                             <FaRegTrashAlt />
-                        </Button>
+                        </HoldToConfirmButton>
                     </div>
                 </>
             }

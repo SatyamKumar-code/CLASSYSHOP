@@ -17,6 +17,7 @@ import { MyContext } from '../../App';
 import { deleteData, fetchDataFromApi } from '../../utils/api';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import "react-lazy-load-image-component/src/effects/blur.css";
+import HoldToConfirmButton from '../../Components/HoldToConfirmButton';
 
 
 
@@ -151,13 +152,13 @@ const CategoryList = () => {
                                                         </Button>
                                                     </TooltipMUI>
 
-                                                    <TooltipMUI title="Remove Product" placement='top'>
-                                                        <Button className='w-[35px]! h-[35px]! min-w-[35px]! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.2)]! rounded-full! hover:bg-[#f1f1f1]!'
-                                                            onClick={() => deleteCat(item?._id)}
-                                                        >
-                                                            <GoTrash className='text-[rgba(0,0,0,0.7)] text-[20px]' />
-                                                        </Button>
-                                                    </TooltipMUI>
+                                                    <HoldToConfirmButton
+                                                        className='w-[35px]! h-[35px]! min-w-[35px]! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.2)]! rounded-full! hover:bg-[#f1f1f1]!'
+                                                        tooltip='Hold to delete category'
+                                                        onConfirm={() => deleteCat(item?._id)}
+                                                    >
+                                                        <GoTrash className='text-[rgba(0,0,0,0.7)] text-[20px]' />
+                                                    </HoldToConfirmButton>
 
 
 

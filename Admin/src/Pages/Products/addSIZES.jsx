@@ -6,6 +6,7 @@ import { AiOutlineEdit } from 'react-icons/ai';
 import { GoTrash } from 'react-icons/go';
 import { MyContext } from '../../App';
 import { deleteData, editData, fetchDataFromApi, postData } from '../../utils/api';
+import HoldToConfirmButton from '../../Components/HoldToConfirmButton';
 
 
 const AddSIZE = () => {
@@ -182,12 +183,13 @@ const AddSIZE = () => {
                                                             <AiOutlineEdit className='text-[rgba(0,0,0,07)] text-[20px]' />
                                                         </Button>
 
-                                                        <Button 
-                                                            className='!w-[35] !h-[35px] bg-[#f1f1f1] !border !border-[rgba(0,0,0,0.4)] !rounded-full hover:!bg-[#f1f1f1] !min-w-[35px] !min-h-[35px]'
-                                                            onClick={()=> deleteItem(item?._id)}
+                                                        <HoldToConfirmButton
+                                                            className='!w-[35px] !h-[35px] bg-[#f1f1f1] !border !border-[rgba(0,0,0,0.4)] !rounded-full hover:!bg-[#f1f1f1] !min-w-[35px] !min-h-[35px]'
+                                                            tooltip='Hold to delete'
+                                                            onConfirm={() => deleteItem(item?._id)}
                                                         >
-                                                            <GoTrash className='text-[rgba(0,0,0,07)] text-[18px]' />
-                                                        </Button>
+                                                            <GoTrash className='text-[rgba(0,0,0,0.7)] text-[18px]' />
+                                                        </HoldToConfirmButton>
                                                     </div>
                                                 </td>
 

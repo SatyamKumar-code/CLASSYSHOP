@@ -14,6 +14,7 @@ import TableRow from '@mui/material/TableRow';
 import { MyContext } from '../../App';
 import { useEffect } from 'react';
 import { deleteData, fetchDataFromApi } from '../../utils/api';
+import HoldToConfirmButton from '../../Components/HoldToConfirmButton';
 
 
 
@@ -163,14 +164,13 @@ const BannerV1List = () => {
                                                         </Button>
                                                     </TooltipMUI>
 
-                                                    <TooltipMUI title="Remove Product" placement='top'>
-                                                        <Button 
-                                                            className='w-[35px]! h-[35px]! min-w-[35px]! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.2)]! rounded-full! hover:bg-[#f1f1f1]!'
-                                                            onClick={() => deleteSlides(item?._id)}
-                                                        >
-                                                            <GoTrash className='text-[rgba(0,0,0,0.7)] text-[20px]' />
-                                                        </Button>
-                                                    </TooltipMUI>
+                                                    <HoldToConfirmButton
+                                                        className='w-[35px]! h-[35px]! min-w-[35px]! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.2)]! rounded-full! hover:bg-[#f1f1f1]!'
+                                                        tooltip='Hold to delete banner'
+                                                        onConfirm={() => deleteSlides(item?._id)}
+                                                    >
+                                                        <GoTrash className='text-[rgba(0,0,0,0.7)] text-[20px]' />
+                                                    </HoldToConfirmButton>
 
 
 

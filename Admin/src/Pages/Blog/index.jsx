@@ -12,6 +12,7 @@ import { AiOutlineEdit } from "react-icons/ai";
 import { GoTrash } from "react-icons/go";
 import { MyContext } from "../../App";
 import { deleteData, fetchDataFromApi } from '../../utils/api';
+import HoldToConfirmButton from '../../Components/HoldToConfirmButton';
 
 
 const columns = [
@@ -126,10 +127,12 @@ export const BlogList = () => {
                                                         <AiOutlineEdit className='text-[rgba(0,0,0,0.7)] text-[20px]' />
                                                     </Button>
 
-                                                    <Button className='w-8.75! h-8.75! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.4)] rounded-full! hover:bg-[#f1f1f1]! min-w-8.75!'
-                                                        onClick={() => deleteBlog(item?._id)}>
+                                                    <HoldToConfirmButton
+                                                        className='w-8.75! h-8.75! bg-[#f1f1f1] border! border-[rgba(0,0,0,0.4)] rounded-full! hover:bg-[#f1f1f1]! min-w-8.75!'
+                                                        tooltip='Hold to delete blog'
+                                                        onConfirm={() => deleteBlog(item?._id)}>
                                                         <GoTrash className='text-[rgba(0,0,0,0.7)] text-[18px]' />
-                                                    </Button>
+                                                    </HoldToConfirmButton>
                                                 </div> 
                                             </TableCell>
                                         </TableRow>
