@@ -22,6 +22,7 @@ import HomeSliderSkeleton from '../../components/skeleton/BannerLoading';
 import HomeBannerV1 from '../../components/HomeSliderV2';
 import RandomCategorySections from '../../components/RandomCategorySections';
 import SkeletonHandoff from '../../components/skeleton/SkeletonHandoff';
+import useSwiperVelocityTilt from '../../utils/useSwiperVelocityTilt';
 
 const Home = () => {
 
@@ -39,6 +40,7 @@ const Home = () => {
   const [homeBannerDataV1, setHomeBannerDataV1] = useState([]);
 
   const context = useContext(MyContext);
+  const blogTiltProps = useSwiperVelocityTilt(3.5);
 
   useEffect(() => {
 
@@ -241,7 +243,8 @@ const Home = () => {
                 spaceBetween: 30,
               },
             }}
-            className="blogSlider"
+            className="blogSlider velocity-tilt-slider"
+            {...blogTiltProps}
           >
           {
             blogData?.map((item, index) => {

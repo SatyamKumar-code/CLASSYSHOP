@@ -774,6 +774,9 @@ header{
     .MuiSwitch-root:active .MuiSwitch-thumb {
         transform: none !important;
     }
+    .velocity-tilt-slider .swiper-slide > * {
+        transform: none !important;
+    }
 }
 
 /* =========================================================
@@ -1064,3 +1067,12 @@ header{
 .origin-submenu-side > ul > li:nth-child(4) { animation-delay: 110ms; }
 .origin-submenu-down > ul > li:nth-child(n+5),
 .origin-submenu-side > ul > li:nth-child(n+5) { animation-delay: 140ms; }
+
+/* =========================================================
+   Velocity Tilt (Horizontal Card Carousels Only)
+   ========================================================= */
+.velocity-tilt-slider .swiper-slide > * {
+    transform: skewX(var(--velocity-tilt, 0deg));
+    transform-origin: center bottom;
+    will-change: transform;
+}

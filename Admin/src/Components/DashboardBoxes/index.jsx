@@ -11,10 +11,12 @@ import { MdOutlineReviews } from 'react-icons/md';
 import { RiProductHuntLine } from 'react-icons/ri';
 import { GoGift } from "react-icons/go";
 import { MyContext } from '../../App';
+import useSwiperVelocityTilt from '../../utils/useSwiperVelocityTilt';
 
 const DashboardBoxes = (props) => {
 
     const context = useContext(MyContext);
+    const velocityTiltProps = useSwiperVelocityTilt(3.5);
 
   return (
     <>
@@ -23,7 +25,8 @@ const DashboardBoxes = (props) => {
         spaceBetween={10}
         modules={[Navigation, FreeMode]}
         freeMode={true}
-        className="dashboardBoxesSlider"
+        className="dashboardBoxesSlider velocity-tilt-slider"
+        {...velocityTiltProps}
         breakpoints={{
             300 : {
                 slidesPerView: 1.5,
