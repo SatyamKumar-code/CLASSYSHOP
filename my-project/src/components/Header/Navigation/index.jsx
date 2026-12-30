@@ -187,7 +187,7 @@ const Navigation = (props) => {
 
                                             {
                                                 cat?.Children?.length !== 0 && hoveredCatIdx === index &&
-                                                <div className='submenu absolute top-[120%] left-[0%] min-w-[150px] bg-white shadow-md opacity-1 transition-all z-[1000]'>
+                                                <div className='submenu origin-submenu-down absolute top-[100%] left-[0%] min-w-[150px] bg-white shadow-md z-[1000] rounded-b-lg'>
                                                     <ul>
                                                         {
                                                             cat?.Children?.map((subCat, index_) => {
@@ -203,7 +203,7 @@ const Navigation = (props) => {
                                                                         </Link>
                                                                         {
                                                                             subCat?.Children?.length !== 0 && hoveredSubCatIdx === index_ &&
-                                                                            <div className='submenu absolute top-[0%] left-[100%] min-w-[150px] bg-white shadow-md opacity-1 transition-all z-[1000]'>
+                                                                            <div className='submenu origin-submenu-side absolute top-[0%] left-[100%] min-w-[150px] bg-white shadow-md z-[1000] rounded-lg'>
                                                                                 <ul>
                                                                                     {
                                                                                         subCat?.Children?.map((thirdLavelCat, index__) => {

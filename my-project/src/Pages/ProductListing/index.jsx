@@ -122,6 +122,9 @@ const ProductListing = () => {
                                     anchorEl={anchorEl}
                                     open={open}
                                     onClose={handleClose}
+                                    anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+                                    transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+                                    transitionDuration={{ enter: 320, exit: 200 }}
                                     slotProps={{
                                         list: {
                                             'aria-labelledby': 'basic-button',

@@ -430,7 +430,10 @@ input[type="text"]:disabled, input[type="email"]:disabled {
     .MuiCheckbox-root svg,
     .MuiRadio-root svg,
     .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb,
-    .MuiSwitch-switchBase:not(.Mui-checked) .MuiSwitch-thumb {
+    .MuiSwitch-switchBase:not(.Mui-checked) .MuiSwitch-thumb,
+    .MuiMenu-paper,
+    .MuiMenu-list,
+    .MuiMenu-list > * {
         animation: none !important;
     }
     .tab-pill-btn:active,
@@ -527,4 +530,64 @@ input[type="text"]:disabled, input[type="email"]:disabled {
 
 .toggle-squash-btn:active {
     transform: scale(0.86, 1.12);
+}
+
+/* =========================================================
+   Origin-Aware Menu Reveal
+   ========================================================= */
+@keyframes originListUnfold {
+    0% {
+        opacity: 0;
+        transform: scale(0.84) translateY(-6px);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.015) translateY(1px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes originMenuItemIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.MuiMenu-paper {
+    border-radius: 12px !important;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) !important,
+                transform 320ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: transform, opacity;
+}
+
+.MuiMenu-list {
+    transform-origin: inherit;
+    animation: originListUnfold 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.MuiMenu-list > * {
+    animation: originMenuItemIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.MuiMenu-list > *:nth-child(1) { animation-delay: 25ms; }
+.MuiMenu-list > *:nth-child(2) { animation-delay: 60ms; }
+.MuiMenu-list > *:nth-child(3) { animation-delay: 95ms; }
+.MuiMenu-list > *:nth-child(4) { animation-delay: 130ms; }
+.MuiMenu-list > *:nth-child(n+5) { animation-delay: 165ms; }
+
+.MuiMenuItem-root {
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease !important;
+}
+
+.MuiMenuItem-root:active {
+    transform: scale(0.96);
 }

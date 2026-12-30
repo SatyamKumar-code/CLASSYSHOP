@@ -144,6 +144,7 @@ const Header = () => {
                   }}
                   transformOrigin={{ horizontal: 'right', vertical: 'top' }}
                   anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+                  transitionDuration={{ enter: 320, exit: 200 }}
                 >
                   <MenuItem onClick={handleCloseMyAcc} className='bg-white!'>
                     <div className='flex items-center gap-3'>

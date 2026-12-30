@@ -165,6 +165,9 @@ const CartItems = (props) => {
                                     anchorEl={sizeanchorEl}
                                     open={openSize}
                                     onClose={handleCloseSize}
+                                    anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+                                    transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+                                    transitionDuration={{ enter: 320, exit: 200 }}
                                     MenuListProps={{
                                         'aria-labelledby': 'basic-button',
                                     }}
@@ -202,6 +205,9 @@ const CartItems = (props) => {
                                     anchorEl={ramAnchorEl}
                                     open={openRAM}
                                     onClose={handleCloseRam}
+                                    anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+                                    transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+                                    transitionDuration={{ enter: 320, exit: 200 }}
                                     MenuListProps={{
                                         'aria-labelledby': 'basic-button',
                                     }}
@@ -239,6 +245,9 @@ const CartItems = (props) => {
                                     anchorEl={weightAnchorEl}
                                     open={openWEIGHT}
                                     onClose={handleCloseWeight}
+                                    anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+                                    transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+                                    transitionDuration={{ enter: 320, exit: 200 }}
                                     MenuListProps={{
                                         'aria-labelledby': 'basic-button',
                                     }}
@@ -272,6 +281,9 @@ const CartItems = (props) => {
                         anchorEl={qtyanchorEl}
                         open={openQty}
                         onClose={() => handleCloseQty(null)}
+                        anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
+                        transformOrigin={{ horizontal: 'left', vertical: 'top' }}
+                        transitionDuration={{ enter: 320, exit: 200 }}
                         MenuListProps={{
                             'aria-labelledby': 'basic-button',
                         }}

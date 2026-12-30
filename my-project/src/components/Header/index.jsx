@@ -192,6 +192,7 @@ const Header = () => {
                                             }}
                                             transformOrigin={{ horizontal: 'right', vertical: 'top' }}
                                             anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+                                            transitionDuration={{ enter: 320, exit: 200 }}
                                         >   <Link to="/my-account" className='w-full block'>
                                                 <MenuItem onClick={handleClose} className='flex gap-2 !py-2'>
                                                     <FaRegUser className='text-[18px]' /> <span className='text-[14px]'>My account</span>
