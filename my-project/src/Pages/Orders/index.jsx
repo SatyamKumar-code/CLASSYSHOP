@@ -107,7 +107,7 @@ const Orders = () => {
                                                     <React.Fragment key={order?._id || index}>
                                                         <tr className="bg-white border-b">
                                                             <td className="px-6 py-4 font-[500]">
-                                                                <Button className='!w-[35px] !h-[35px] !min-w-[35px] !rounded-full !bg-[#f1f1f1]'
+                                                                <Button className='toggle-squash-btn !w-[35px] !h-[35px] !min-w-[35px] !rounded-full !bg-[#f1f1f1]'
                                                                     onClick={() => isShowOrderdProduct(index)}>
                                                                     {
                                                                         isOpenOrderdProduct === index ? <FaAngleUp className='text-[16px] text-[rgba(0,0,0,0.7)]' /> : <FaAngleDown className='text-[16px] text-[rgba(0,0,0,0.7)]' />

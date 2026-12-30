@@ -3,7 +3,6 @@ import './style.css';
 import { Link } from 'react-router-dom';
 import Rating from '@mui/material/Rating';
 import Button from '@mui/material/Button';
-import { FaRegHeart } from 'react-icons/fa';
 import { IoGitCompareOutline } from 'react-icons/io5';
 import { MdClose, MdOutlineShoppingCart, MdZoomOutMap } from 'react-icons/md';
 import Tooltip from '@mui/material/Tooltip';
@@ -12,7 +11,7 @@ import { FaMinus } from 'react-icons/fa6';
 import { FaPlus } from 'react-icons/fa6';
 import { deleteData, editData, postData } from '../../utils/api';
 import CircularProgress from '@mui/material/CircularProgress';
-import { IoMdHeart } from 'react-icons/io';
+import LiquidHeart from '../LiquidHeart';
 
 const ProductItem = (props) => {
 
@@ -255,7 +254,7 @@ const ProductItem = (props) => {
                   {
                     props?.item?.size?.map((item, index) => {
                       return (
-                        <span key={index} className={`flex items-center justify-center p-1 bg-[rgba(255,255,255,0.8)] max-w-[35px] h-[25px] px-2 rounded-sm cursor-pointer hover:bg-white ${activeTab === index && 'bg-primary text-white'}`} onClick={() => handleClickActiveTab(index , item)}>{item}</span>
+                        <span key={index} className={`variant-squash-chip flex items-center justify-center p-1 bg-[rgba(255,255,255,0.8)] max-w-[35px] h-[25px] px-2 rounded-sm cursor-pointer hover:bg-white ${activeTab === index && 'bg-primary text-white'}`} onClick={() => handleClickActiveTab(index , item)}>{item}</span>
                       )
                     })
                   }
@@ -269,7 +268,7 @@ const ProductItem = (props) => {
                   {
                     props?.item?.productRam?.map((item, index) => {
                       return (
-                        <span key={index} className={`flex items-center justify-center p-1 bg-[rgba(255,255,255,0.8)] min-w-[65px]! h-[25px] px-2 rounded-sm cursor-pointer hover:bg-white ${activeTab === index && 'bg-primary text-white'}`} onClick={() => handleClickActiveTab(index, item)}>{item}</span>
+                        <span key={index} className={`variant-squash-chip flex items-center justify-center p-1 bg-[rgba(255,255,255,0.8)] min-w-[65px]! h-[25px] px-2 rounded-sm cursor-pointer hover:bg-white ${activeTab === index && 'bg-primary text-white'}`} onClick={() => handleClickActiveTab(index, item)}>{item}</span>
                       )
                     })
                   }
@@ -283,7 +282,7 @@ const ProductItem = (props) => {
                   {
                     props?.item?.productWeight?.map((item, index) => {
                       return (
-                        <span key={index} className={`flex items-center justify-center p-1 bg-[rgba(255,255,255,0.8)] min-w-[65px]! h-[25px] px-2 rounded-sm cursor-pointer hover:bg-white ${activeTab === index && 'bg-primary text-white'}`} onClick={() => handleClickActiveTab(index, item)}>{item}</span>
+                        <span key={index} className={`variant-squash-chip flex items-center justify-center p-1 bg-[rgba(255,255,255,0.8)] min-w-[65px]! h-[25px] px-2 rounded-sm cursor-pointer hover:bg-white ${activeTab === index && 'bg-primary text-white'}`} onClick={() => handleClickActiveTab(index, item)}>{item}</span>
                       )
                     })
                   }
@@ -308,15 +307,10 @@ const ProductItem = (props) => {
             </Button>
           </Tooltip>
           <Tooltip title="Wishlist" placement='left-start'>
-            <Button className={`wishlist-btn !w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white hover:!bg-[#ff5252] group`}
+            <Button className={`wishlist-btn ${isAddedInMyList === true ? 'is-wishlisted' : ''} !w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white hover:!bg-[#ff5252] group`}
               onClick={()=> handleAddToMyList(props?.item)}
             >
-              {
-              isAddedInMyList === true ? <IoMdHeart className='text-[18px]' /> 
-                :
-                <FaRegHeart className='text-[18px] text-black!' />
-              }
-              
+              <LiquidHeart filled={isAddedInMyList === true} size={18} />
             </Button>
           </Tooltip>
         </div>

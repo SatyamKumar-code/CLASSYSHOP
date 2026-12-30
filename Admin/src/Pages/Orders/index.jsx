@@ -215,7 +215,7 @@ const Orders = () => {
                   <>
                     <tr className="bg-white border-b">
                       <td className="px-6 py-4 font-medium">
-                        <Button style={{ width: 35, height: 35, minWidth: 35, background: '#f1f1f1', borderRadius: '9999px' }}
+                        <Button className='toggle-squash-btn' style={{ width: 35, height: 35, minWidth: 35, background: '#f1f1f1', borderRadius: '9999px' }}
                           onClick={() => isShowOrderdProduct(index)}>
                           {
                             isOpenOrderdProduct === index ? <FaAngleUp className='text-[16px] text-[rgba(0,0,0,0.7)]' /> : <FaAngleDown className='text-[16px] text-[rgba(0,0,0,0.7)]' />

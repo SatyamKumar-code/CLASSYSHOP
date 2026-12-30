@@ -1,19 +1,40 @@
 import Button from '@mui/material/Button'
-import React, { useContext, useEffect } from 'react'
-import { BsBagCheck } from 'react-icons/bs'
-import { FiUser } from 'react-icons/fi'
-import { IoHomeOutline, IoSearch } from 'react-icons/io5'
-import { LuHeart } from 'react-icons/lu'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { MdOutlineFilterAlt } from 'react-icons/md'
 import { MyContext } from '../../../App'
 import { useLocation } from 'react-router-dom'
+import LiquidIcon from '../../LiquidIcon'
 
 const MobileNav = () => {
 
   const context = useContext(MyContext);
 
   const location = useLocation();
+  const wishlistCount = context?.myListData?.length ?? 0;
+  const [justLiked, setJustLiked] = useState(false);
+  const prevCountRef = useRef(wishlistCount);
+  const readyRef = useRef(false);
+
+  useEffect(() => {
+      const t = setTimeout(() => {
+          readyRef.current = true;
+      }, 1000);
+      return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+      const prev = prevCountRef.current;
+      prevCountRef.current = wishlistCount;
+      if (!readyRef.current || wishlistCount <= prev) return;
+
+      const startTimer = setTimeout(() => setJustLiked(true), 0);
+      const endTimer = setTimeout(() => setJustLiked(false), 1200);
+      return () => {
+          clearTimeout(startTimer);
+          clearTimeout(endTimer);
+      };
+  }, [wishlistCount]);
 
     useEffect(() => {
         if (location.pathname === "/products") {
@@ -37,7 +58,7 @@ const MobileNav = () => {
         <NavLink to="/" className={({ isActive }) => "nav-link"}>
             {({ isActive }) => (
                 <Button className={`flex-col w-10! min-w-10! capitalize! ${isActive ? 'text-[#ff5252]!' : 'text-gray-700!'}`}>
-                    <IoHomeOutline size={18} />
+                    <LiquidIcon name="home" filled={isActive} size={19} />
                     <span className='text-[12px]'>Home</span>
                 </Button>
             )}
@@ -52,17 +73,17 @@ const MobileNav = () => {
             </Button>
         }
 
-        <Button className='flex-col w-10! min-w-10! capitalize! text-gray-700!'
+        <Button className={`flex-col w-10! min-w-10! capitalize! ${context?.openSearchPanel ? 'text-[#ff5252]!' : 'text-gray-700!'}`}
             onClick={() => context?.setOpenSearchPanel(!context?.openSearchPanel)}
         >
-            <IoSearch size={18} />
+            <LiquidIcon name="search" filled={context?.openSearchPanel === true} size={19} />
             <span className='text-[12px]'>Search</span>
         </Button>
 
         <NavLink to="/my-list" className={({ isActive }) => "nav-link"}>
             {({ isActive }) => (
                 <Button className={`flex-col w-10! min-w-10! capitalize! ${isActive ? 'text-[#ff5252]!' : 'text-gray-700!'}`}>
-                    <LuHeart size={18} />
+                    <LiquidIcon name="heart" filled={isActive || justLiked} size={19} />
                     <span className='text-[12px]'>Wishlists</span>
                 </Button>
             )}
@@ -71,7 +92,7 @@ const MobileNav = () => {
         <NavLink to="/my-orders" className={({ isActive }) => "nav-link"}>
             {({ isActive }) => (
                 <Button className={`flex-col w-10! min-w-10! capitalize! ${isActive ? 'text-[#ff5252]!' : 'text-gray-700!'}`}>
-                    <BsBagCheck size={18} />
+                    <LiquidIcon name="orders" filled={isActive} size={19} />
                     <span className='text-[12px]'>Orders</span>
                 </Button>
             )}
@@ -80,7 +101,7 @@ const MobileNav = () => {
         <NavLink to="/my-account" className={({ isActive }) => "nav-link"}>
             {({ isActive }) => (
                 <Button className={`flex-col w-10! min-w-10! capitalize! ${isActive ? 'text-[#ff5252]!' : 'text-gray-700!'}`}>
-                    <FiUser size={18} />
+                    <LiquidIcon name="user" filled={isActive} size={19} />
                     <span className='text-[12px]'>Account</span>
                 </Button>
             )}

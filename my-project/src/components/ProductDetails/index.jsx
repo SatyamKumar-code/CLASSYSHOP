@@ -2,13 +2,12 @@ import React, { useContext, useEffect, useState } from 'react'
 import Button from '@mui/material/Button';
 import { QtyBox } from '../../components/Qt;yBox';
 import { MdOutlineShoppingCart } from 'react-icons/md';
-import { FaRegHeart } from "react-icons/fa6";
 import { IoGitCompareOutline } from "react-icons/io5";
 import Rating from '@mui/material/Rating';
 import { MyContext } from '../../App';
 import CircularProgress from '@mui/material/CircularProgress';
 import { deleteData, postData } from '../../utils/api';
-import { IoMdHeart } from 'react-icons/io';
+import LiquidHeart from '../LiquidHeart';
 
 export const ProductDetailsComponent = (props) => {
 
@@ -360,16 +359,13 @@ export const ProductDetailsComponent = (props) => {
         {/* <Button className={`wishlist-btn !w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white hover:!bg-[#ff5252] group`} */}
               {/* onClick={()=> handleAddToMyList(props?.item)} */}
             {/* > */}
-            {
-            isAddedInMyList === true ?
-              <span className='flex items-center gap-2 text-[14px] sm:text-[15px] link cursor-pointer font-[500]' onClick={()=> handleAddToMyList(props?.item)}>
-                <IoMdHeart className='text-[18px] text-primary' /> Already in Wishlist
-              </span>
-              :
-              <span className='flex items-center gap-2 text-[14px] sm:text-[15px] link cursor-pointer font-[500]'  onClick={()=> handleAddToMyList(props?.item)}>
-                <FaRegHeart className='text-[18px]' /> Add to Wishlist
-              </span>
-            }
+          <span
+            className={`wishlist-toggle ${isAddedInMyList === true ? 'is-wishlisted text-primary' : ''} flex items-center gap-2 text-[14px] sm:text-[15px] link cursor-pointer font-[500]`}
+            onClick={() => handleAddToMyList(props?.item)}
+          >
+            <LiquidHeart filled={isAddedInMyList === true} size={19} />
+            {isAddedInMyList === true ? 'Already in Wishlist' : 'Add to Wishlist'}
+          </span>
               
           {/* </Button> */}
         <span className='flex items-center gap-2 text-[14px] sm:text-[15px] link cursor-pointer font-[500]'>

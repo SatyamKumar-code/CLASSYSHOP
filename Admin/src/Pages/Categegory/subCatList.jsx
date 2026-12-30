@@ -57,7 +57,7 @@ const SubCategoryList = () => {
 
                                             <Button 
                                                 onClick={() => expend(index)}
-                                                className='!min-w-[35px] !w-[35px] !h-[35px] !rounded-full text-black! ml-auto!'>
+                                                className='toggle-squash-btn !min-w-[35px] !w-[35px] !h-[35px] !rounded-full text-black! ml-auto!'>
                                                 <FaAngleDown />
                                             </Button>
                                         </div>

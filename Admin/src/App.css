@@ -403,8 +403,12 @@ input[type="text"]:disabled, input[type="email"]:disabled {
     color: #475569;
     cursor: pointer;
     white-space: nowrap;
-    transition: color 220ms ease;
+    transition: color 220ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
     -webkit-tap-highlight-color: transparent;
+}
+
+.tab-pill-btn:active {
+    transform: scale(0.94, 1.05);
 }
 
 .tab-pill-btn.is-active {
@@ -423,4 +427,104 @@ input[type="text"]:disabled, input[type="email"]:disabled {
     .tab-pill-glider {
         transition: none !important;
     }
+    .MuiCheckbox-root svg,
+    .MuiRadio-root svg,
+    .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb,
+    .MuiSwitch-switchBase:not(.Mui-checked) .MuiSwitch-thumb {
+        animation: none !important;
+    }
+    .tab-pill-btn:active,
+    .toggle-squash-btn:active,
+    .MuiCheckbox-root:active svg,
+    .MuiRadio-root:active svg,
+    .MuiSwitch-root:active .MuiSwitch-thumb {
+        transform: none !important;
+    }
+}
+
+/* =========================================================
+   Toggle Squash (Switches, Checkboxes, Radios, Expanders)
+   ========================================================= */
+@keyframes toggleSquashPop {
+    0% {
+        transform: scale(0.76, 1.14);
+    }
+    45% {
+        transform: scale(1.22, 0.84);
+    }
+    75% {
+        transform: scale(0.94, 1.06);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+
+@keyframes toggleSquashUnpop {
+    0% {
+        transform: scale(1.12, 0.88);
+    }
+    55% {
+        transform: scale(0.94, 1.06);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+
+.MuiCheckbox-root svg,
+.MuiRadio-root svg {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center;
+}
+
+.MuiCheckbox-root:active svg,
+.MuiRadio-root:active svg {
+    transform: scale(0.82, 1.12);
+}
+
+.MuiCheckbox-root.Mui-checked svg,
+.MuiRadio-root.Mui-checked svg {
+    animation: toggleSquashPop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.MuiCheckbox-root:not(.Mui-checked) svg,
+.MuiRadio-root:not(.Mui-checked) svg {
+    animation: toggleSquashUnpop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.MuiSwitch-switchBase {
+    transition: transform 280ms cubic-bezier(0.34, 1.45, 0.64, 1) !important;
+}
+
+.MuiSwitch-thumb {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.MuiSwitch-root:active .MuiSwitch-thumb {
+    transform: scaleX(1.26) scaleY(0.84) !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
+    animation: toggleSquashPop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.MuiSwitch-switchBase:not(.Mui-checked) .MuiSwitch-thumb {
+    animation: toggleSquashUnpop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.MuiSwitch-track {
+    transition: background-color 220ms ease, opacity 220ms ease, transform 180ms ease !important;
+}
+
+.MuiSwitch-root:active .MuiSwitch-track {
+    transform: scale(0.96, 1.04);
+}
+
+.toggle-squash-btn {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.toggle-squash-btn:active {
+    transform: scale(0.86, 1.12);
 }
