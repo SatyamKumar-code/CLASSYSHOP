@@ -26,12 +26,14 @@ import Address from './Pages/MyAccount/address'
 import OrderSuccess from './Pages/Orders/success'
 import OrderFailed from './Pages/Orders/failed'
 import SearchPage from './Pages/Search'
+import useMagneticButtons from './utils/useMagneticButtons'
 
 
 
 const MyContext = createContext();
 
 function App() {
+  useMagneticButtons();
 
   const [openProductDetailsModal, setOpenProductDetailsModal] = useState({
     open: false,

@@ -298,18 +298,18 @@ const ProductItem = (props) => {
 
         <div className='actions absolute top-[-200px] right-[5px] z-50 flex items-center gap-2 flex-col w-[50px] transition-all duration-300 group-hover:top-[15px] opacity-0 group-hover:opacity-100'>
           <Tooltip title="View" placement='left-start'>
-            <Button className='!w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white !text-black hover:!bg-[#ff5252] hover:!text-white group'
+            <Button className='magnetic-btn !w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white !text-black hover:!bg-[#ff5252] hover:!text-white group'
               onClick={() => context.handleOpenProductDetailModel(true, props?.item)}>
               <MdZoomOutMap className='text-[18px] !text-black group-hover:text-white' />
             </Button>
           </Tooltip>
           <Tooltip title="Compare" placement='left-start'>
-            <Button className='!w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white !text-black hover:!bg-[#ff5252] hover:!text-white group'>
+            <Button className='magnetic-btn !w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white !text-black hover:!bg-[#ff5252] hover:!text-white group'>
               <IoGitCompareOutline className='text-[18px] !text-black group-hover:text-white' />
             </Button>
           </Tooltip>
           <Tooltip title="Wishlist" placement='left-start'>
-            <Button className={`wishlist-btn ${isAddedInMyList === true ? 'is-wishlisted' : ''} !w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white hover:!bg-[#ff5252] group`}
+            <Button className={`magnetic-btn wishlist-btn ${isAddedInMyList === true ? 'is-wishlisted' : ''} !w-[30px] !h-[30px] !min-w-[30px] !rounded-full !bg-white hover:!bg-[#ff5252] group`}
               onClick={()=> handleAddToMyList(props?.item)}
             >
               <LiquidHeart filled={isAddedInMyList === true} size={18} />

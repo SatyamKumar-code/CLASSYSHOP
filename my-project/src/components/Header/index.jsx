@@ -225,7 +225,7 @@ const Header = () => {
                                 <li>
                                     <Tooltip title="Wish List">
                                         <Link to="/my-list">
-                                            <IconButton aria-label="cart">
+                                            <IconButton aria-label="cart" className='magnetic-btn'>
                                                 <StyledBadge badgeContent={context?.myListData?.length !== 0 ? context?.myListData?.length : 0} color="secondary">
                                                     <FaRegHeart />
                                                 </StyledBadge>
@@ -237,7 +237,7 @@ const Header = () => {
 
                             <li>
                                 <Tooltip title="Cart">
-                                <IconButton aria-label="cart" onClick={() => context.setOpenCartPanel(true)}>
+                                <IconButton aria-label="cart" className='magnetic-btn' onClick={() => context.setOpenCartPanel(true)}>
                                     <StyledBadge badgeContent={context?.cartData?.length !== 0 ? context?.cartData?.length : 0} color="secondary">
                                         <ShoppingCartIcon />
                                     </StyledBadge>

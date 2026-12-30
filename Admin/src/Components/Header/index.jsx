@@ -84,7 +84,7 @@ const Header = () => {
     <>
       <header className={`w-full h-auto py-2 shadow-md pr-7 bg-white flex items-center justify-between ${context.isSidebarOpen === true ? 'pl-64' : 'pl-5'} ${context?.isSidebarOpen === true && context?.windowWidth < 922 && 'pl-5!'} transition-all fixed top-0 left-0 z-50`}>
         <div className='part1'>
-          <Button className='w-10! min-w-10! h-10! rounded-full! text-[rgba(0,0,0,0.7)]!'
+          <Button className='magnetic-btn w-10! min-w-10! h-10! rounded-full! text-[rgba(0,0,0,0.7)]!'
             onClick={() => context.setisSidebarOpen(!context.isSidebarOpen)} >
             <RiMenu2Line className='text-[18px] text-[rgba(0,0,0,0.7)]' />
           </Button>
@@ -92,7 +92,7 @@ const Header = () => {
 
 
         <div className='part2 w-[40%] flex items-center justify-end gap-5'>
-          <IconButton aria-label="cart">
+          <IconButton aria-label="cart" className='magnetic-btn'>
             <StyledBadge badgeContent={4} color="secondary">
               <FaRegBell />
             </StyledBadge>

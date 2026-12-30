@@ -33,6 +33,7 @@ import BannerV1List from './Pages/Banners/bannerV1List'
 import { BlogList } from './Pages/Blog'
 import ProtectedRoute from './Components/ProtectedRoute'
 import BannerV2List from './Pages/Banners/bannerV2List'
+import useMagneticButtons from './utils/useMagneticButtons'
 
 
 
@@ -41,6 +42,7 @@ const MyContext = createContext();
 
 
 function App() {
+  useMagneticButtons();
 
   const [isSidebarOpen, setisSidebarOpen] = useState(true);
   const [isLogin, setIsLogin] = useState(false);
