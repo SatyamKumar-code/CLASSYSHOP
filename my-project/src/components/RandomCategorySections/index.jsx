@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import ProductsSlider from '../ProductsSlider';
 import ProductSliderSkeleton from '../skeleton/ProductSliderSkeleton';
 import AdsBannerSlider from '../AdsBannerSlider';
+import SkeletonHandoff from '../skeleton/SkeletonHandoff';
 import { fetchDataFromApi } from '../../utils/api';
 
 const RandomCategorySections = ({ latestProducts, latestLoading, featuredProducts, featuredLoading }) => {
@@ -115,22 +116,20 @@ const RandomCategorySections = ({ latestProducts, latestLoading, featuredProduct
 
     const isLoading = loading || latestLoading || featuredLoading;
 
-    if (isLoading) {
-        return (
-            <>
-                {[1, 2, 3].map((_, i) => (
-                    <section className='py-5 pt-0 bg-white' key={i}>
-                        <div className='container'>
-                            <div className='bg-gray-200 h-6 w-48 rounded mb-3 animate-pulse'></div>
-                            <ProductSliderSkeleton items={6} />
-                        </div>
-                    </section>
-                ))}
-            </>
-        );
-    }
+    const skeletonFallback = (
+        <>
+            {[1, 2, 3].map((_, i) => (
+                <section className='py-5 pt-0 bg-white' key={i}>
+                    <div className='container'>
+                        <div className='bg-gray-200 h-6 w-48 rounded mb-3 animate-pulse'></div>
+                        <ProductSliderSkeleton items={6} />
+                    </div>
+                </section>
+            ))}
+        </>
+    );
 
-    if (!allSections || allSections.length === 0) return null;
+    if (!isLoading && (!allSections || allSections.length === 0)) return null;
 
     const getTypeLabel = (section) => {
         if (section.type === 'latest') return 'New';
@@ -150,7 +149,12 @@ const RandomCategorySections = ({ latestProducts, latestLoading, featuredProduct
     };
 
     return (
-        <>
+        <SkeletonHandoff
+            loading={isLoading}
+            skeleton={skeletonFallback}
+            mobileMode="gentle"
+            mobileOverlay={false}
+        >
             {allSections.map((section, index) => (
                 <React.Fragment key={index}>
                     <section className='py-5 pt-0 bg-white'>
@@ -173,7 +177,7 @@ const RandomCategorySections = ({ latestProducts, latestLoading, featuredProduct
                     )}
                 </React.Fragment>
             ))}
-        </>
+        </SkeletonHandoff>
     );
 };
 

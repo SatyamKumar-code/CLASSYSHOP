@@ -8,6 +8,8 @@ import { MyContext } from '../../App';
 import CircularProgress from '@mui/material/CircularProgress';
 import {  fetchDataFromApi, uploadImage } from '../../utils/api';
 import { LuMapPinCheck } from 'react-icons/lu';
+import Skeleton from '@mui/material/Skeleton';
+import SkeletonHandoff from '../skeleton/SkeletonHandoff';
 
 const AccountSidebar  = () => {
 
@@ -130,8 +132,22 @@ const AccountSidebar  = () => {
                             </div>
                         </div>
 
-                        <h3>{context?.userData?.name}</h3>
-                        <h6 className='!text-[13px] !font-[500]'>{context?.userData?.email}</h6>
+                        <SkeletonHandoff
+                            loading={!context?.userData}
+                            mobileMode="off"
+                            className="flex flex-col items-center w-full"
+                            skeleton={
+                                <div className='flex flex-col items-center gap-1'>
+                                    <Skeleton variant="text" width={120} height={22} animation="wave" />
+                                    <Skeleton variant="text" width={160} height={18} animation="wave" />
+                                </div>
+                            }
+                        >
+                            <div className='text-center'>
+                                <h3>{context?.userData?.name}</h3>
+                                <h6 className='!text-[13px] !font-[500]'>{context?.userData?.email}</h6>
+                            </div>
+                        </SkeletonHandoff>
                     </div>
 
                     <ul className='list-none pb-5 bg-[#f1f1f1] myAccountTabs'>

@@ -5,6 +5,8 @@ import Link from '@mui/material/Link';
 import ProductItem from '../../components/ProductItem';
 import ProductItemListView from '../../components/ProductItemListView';
 import ProductLoadingGrid from '../../components/skeleton/ProductLoadingGrid';
+import SkeletonHandoff from '../../components/skeleton/SkeletonHandoff';
+import useHandoffState from '../../components/skeleton/useHandoffState';
 import Button from '@mui/material/Button';
 import { IoGridSharp } from 'react-icons/io5';
 import { LuMenu } from 'react-icons/lu';
@@ -31,6 +33,11 @@ const ProductListing = () => {
     const [selectedSortVal, setSelectedSortVal] = useState('Name, A to Z');
 
     const context = useContext(MyContext);
+    const isHandingOff = useHandoffState(isLoading);
+    const gridClass = `grid ${itemView === 'grid'
+        ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
+        : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-1'
+    } gap-4`;
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -144,47 +151,35 @@ const ProductListing = () => {
 
                             </div>
                         </div>
-                        <div 
-                            className={`grid ${itemView === 'grid' 
-                                ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5' 
-                                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-1'
-                                } gap-4`}>
-                            {
-                                itemView === 'grid' ?
-                                    <>
-                                    {
-                                        isLoading === true ? <ProductLoadingGrid view={itemView} /> 
-                                        :
-                                        productsData?.products?.length !== 0 && productsData?.products?.map((item, index) => {
-                                            return ( 
-                                                <ProductItem
-                                                    key={index}
-                                                    item={item}
-                                                />
-                                            )
-                                        })
-                                    }
-                                    </>
-                                    :
-                                    (
-                                        <>
-                                        {
-                                        isLoading === true ? <ProductLoadingGrid view={itemView} /> 
-                                        :
-                                        productsData?.products?.length !== 0 && productsData?.products?.map((item, index) => {
-                                            return ( 
-                                                <ProductItemListView
-                                                    key={index}
-                                                    item={item}
-                                                />
-                                            )
-                                        })
-                                    }
-                                        
-                                        </>
-                                    )
+                        <SkeletonHandoff
+                            loading={isLoading === true}
+                            skeleton={
+                                <div className={gridClass}>
+                                    <ProductLoadingGrid view={itemView} />
+                                </div>
                             }
-                        </div>
+                            mobileMode="gentle"
+                            mobileOverlay={false}
+                        >
+                            <div className={`${gridClass} ${isHandingOff ? 'skeleton-handoff-stagger' : ''}`}>
+                                {
+                                    itemView === 'grid' ?
+                                        productsData?.products?.length !== 0 && productsData?.products?.map((item, index) => (
+                                            <ProductItem
+                                                key={item?._id || index}
+                                                item={item}
+                                            />
+                                        ))
+                                        :
+                                        productsData?.products?.length !== 0 && productsData?.products?.map((item, index) => (
+                                            <ProductItemListView
+                                                key={item?._id || index}
+                                                item={item}
+                                            />
+                                        ))
+                                }
+                            </div>
+                        </SkeletonHandoff>
                         
                         {
                             totalPages > 1 &&

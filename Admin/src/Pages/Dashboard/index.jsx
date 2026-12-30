@@ -8,6 +8,8 @@ import { MyContext } from '../../App';
 import { fetchDataFromApi } from '../../utils/api';
 import Products from '../Products';
 import Orders from '../Orders';
+import DashboardBoxesSkeleton from '../../Components/Skeleton/DashboardBoxesSkeleton';
+import SkeletonHandoff from '../../Components/Skeleton/SkeletonHandoff';
 
 
 const Dashboard = () => {
@@ -130,10 +132,14 @@ const Dashboard = () => {
         <img src="/shop-illustration.webp" className='w-[250px] hidden lg:block' />
       </div>
 
-      {
-        productData?.length !== 0 && users?.length !== 0 && allReviews?.length !== 0 && ordersCount !== null && 
-        <DashboardBoxes orders={ordersCount} products={productData?.length} users={users?.length} reviews={allReviews?.length} category={context?.catData?.length} />
-      }
+      <SkeletonHandoff
+        loading={isLoading || ordersCount === null}
+        skeleton={<DashboardBoxesSkeleton />}
+        mobileMode="gentle"
+        mobileOverlay={true}
+      >
+        <DashboardBoxes orders={ordersCount ?? 0} products={productData?.length || 0} users={users?.length || 0} reviews={allReviews?.length || 0} category={context?.catData?.length || 0} />
+      </SkeletonHandoff>
 
       <Products />
 

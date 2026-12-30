@@ -13,6 +13,7 @@ import { MdFilterVintage } from 'react-icons/md';
 import { MdRateReview } from 'react-icons/md';
 import { BsPatchCheckFill } from 'react-icons/bs';
 import Rating from '@mui/material/Rating';
+import SkeletonHandoff from '../../Components/Skeleton/SkeletonHandoff';
 
 const ProductDetails = () => {
 
@@ -39,6 +40,90 @@ const ProductDetails = () => {
         })
     }, [id]);
 
+    const isLoadingProduct = !(product?._id !== "" && product?._id !== undefined && product?._id !== null);
+
+    const productSkeleton = (
+        <>
+            {/* Skeleton Loading */}
+            <div className='productDetails flex gap-8 animate-pulse'>
+                <div className="w-[40%]">
+                    <div className='flex gap-3'>
+                        <div className='slider w-[15%] flex flex-col gap-2'>
+                            {[...Array(5)].map((_, index) => (
+                                <div key={index} className='w-full h-[70px] bg-gray-300 rounded-md'></div>
+                            ))}
+                        </div>
+                        <div className='w-[85%] h-[400px] bg-gray-300 rounded-md'></div>
+                    </div>
+                </div>
+
+                <div className="w-[60%]">
+                    <div className='h-[30px] w-[70%] bg-gray-300 rounded mb-4'></div>
+
+                    <div className='flex items-center py-2'>
+                        <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
+                        <div className='w-[30%] h-[20px] bg-gray-300 rounded ml-2'></div>
+                    </div>
+
+                    <div className='flex items-center py-2'>
+                        <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
+                        <div className='w-[25%] h-[20px] bg-gray-300 rounded ml-2'></div>
+                    </div>
+
+                    <div className='flex items-center py-2'>
+                        <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
+                        <div className='flex gap-2 ml-2'>
+                            <div className='w-[40px] h-[25px] bg-gray-300 rounded'></div>
+                            <div className='w-[40px] h-[25px] bg-gray-300 rounded'></div>
+                            <div className='w-[40px] h-[25px] bg-gray-300 rounded'></div>
+                        </div>
+                    </div>
+
+                    <div className='flex items-center py-2'>
+                        <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
+                        <div className='w-[20%] h-[20px] bg-gray-300 rounded ml-2'></div>
+                    </div>
+
+                    <div className='flex items-center py-2'>
+                        <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
+                        <div className='w-[25%] h-[20px] bg-gray-300 rounded ml-2'></div>
+                    </div>
+
+                    <br />
+
+                    <div className='h-[25px] w-[50%] bg-gray-300 rounded mb-3'></div>
+                    <div className='h-[15px] w-[100%] bg-gray-300 rounded mb-2'></div>
+                    <div className='h-[15px] w-[90%] bg-gray-300 rounded mb-2'></div>
+                    <div className='h-[15px] w-[80%] bg-gray-300 rounded'></div>
+                </div>
+            </div>
+
+            <br />
+
+            <div className='h-[25px] w-[200px] bg-gray-300 rounded animate-pulse'></div>
+
+            <div className="reviewsWrap mt-3">
+                {[...Array(3)].map((_, index) => (
+                    <div key={index} className="reviews w-full h-auto mb-3 p-4 bg-white rounded-sm shadow-md flex items-center animate-pulse">
+                        <div className="flex items-center gap-8 w-full">
+                            <div className="w-[85px] h-[85px] rounded-full bg-gray-300"></div>
+                            <div className="info w-[80%]">
+                                <div className="flex items-center justify-between mb-2">
+                                    <div className='h-[18px] w-[120px] bg-gray-300 rounded'></div>
+                                    <div className='h-[18px] w-[100px] bg-gray-300 rounded'></div>
+                                </div>
+                                <div className='h-[14px] w-[80px] bg-gray-300 rounded mb-2'></div>
+                                <div className='h-[14px] w-[100%] bg-gray-300 rounded mb-1'></div>
+                                <div className='h-[14px] w-[90%] bg-gray-300 rounded mb-1'></div>
+                                <div className='h-[14px] w-[70%] bg-gray-300 rounded'></div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </>
+    );
+
     return (
         <>
             <div className='flex items-center justify-between px-2 py-0 mt-3'>
@@ -47,10 +132,12 @@ const ProductDetails = () => {
 
             <br />
 
-            {
-                product?._id !== "" && product?._id !== undefined && product?._id !== null ?
-
-                    <>
+            <SkeletonHandoff
+                loading={isLoadingProduct}
+                skeleton={productSkeleton}
+                mobileMode="off"
+            >
+                <>
                         <div className='productDetails flex gap-8'>
                             <div className="w-[40%]">
                                 {
@@ -307,89 +394,7 @@ const ProductDetails = () => {
                             </div>
                         </div>
                     </>
-                    :
-
-                    <>
-                        {/* Skeleton Loading */}
-                        <div className='productDetails flex gap-8 animate-pulse'>
-                            <div className="w-[40%]">
-                                <div className='flex gap-3'>
-                                    <div className='slider w-[15%] flex flex-col gap-2'>
-                                        {[...Array(5)].map((_, index) => (
-                                            <div key={index} className='w-full h-[70px] bg-gray-300 rounded-md'></div>
-                                        ))}
-                                    </div>
-                                    <div className='w-[85%] h-[400px] bg-gray-300 rounded-md'></div>
-                                </div>
-                            </div>
-
-                            <div className="w-[60%]">
-                                <div className='h-[30px] w-[70%] bg-gray-300 rounded mb-4'></div>
-
-                                <div className='flex items-center py-2'>
-                                    <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
-                                    <div className='w-[30%] h-[20px] bg-gray-300 rounded ml-2'></div>
-                                </div>
-
-                                <div className='flex items-center py-2'>
-                                    <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
-                                    <div className='w-[25%] h-[20px] bg-gray-300 rounded ml-2'></div>
-                                </div>
-
-                                <div className='flex items-center py-2'>
-                                    <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
-                                    <div className='flex gap-2 ml-2'>
-                                        <div className='w-[40px] h-[25px] bg-gray-300 rounded'></div>
-                                        <div className='w-[40px] h-[25px] bg-gray-300 rounded'></div>
-                                        <div className='w-[40px] h-[25px] bg-gray-300 rounded'></div>
-                                    </div>
-                                </div>
-
-                                <div className='flex items-center py-2'>
-                                    <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
-                                    <div className='w-[20%] h-[20px] bg-gray-300 rounded ml-2'></div>
-                                </div>
-
-                                <div className='flex items-center py-2'>
-                                    <div className='w-[20%] h-[20px] bg-gray-300 rounded'></div>
-                                    <div className='w-[25%] h-[20px] bg-gray-300 rounded ml-2'></div>
-                                </div>
-
-                                <br />
-
-                                <div className='h-[25px] w-[50%] bg-gray-300 rounded mb-3'></div>
-                                <div className='h-[15px] w-[100%] bg-gray-300 rounded mb-2'></div>
-                                <div className='h-[15px] w-[90%] bg-gray-300 rounded mb-2'></div>
-                                <div className='h-[15px] w-[80%] bg-gray-300 rounded'></div>
-                            </div>
-                        </div>
-
-                        <br />
-
-                        <div className='h-[25px] w-[200px] bg-gray-300 rounded animate-pulse'></div>
-
-                        <div className="reviewsWrap mt-3">
-                            {[...Array(3)].map((_, index) => (
-                                <div key={index} className="reviews w-full h-auto mb-3 p-4 bg-white rounded-sm shadow-md flex items-center animate-pulse">
-                                    <div className="flex items-center gap-8 w-full">
-                                        <div className="w-[85px] h-[85px] rounded-full bg-gray-300"></div>
-                                        <div className="info w-[80%]">
-                                            <div className="flex items-center justify-between mb-2">
-                                                <div className='h-[18px] w-[120px] bg-gray-300 rounded'></div>
-                                                <div className='h-[18px] w-[100px] bg-gray-300 rounded'></div>
-                                            </div>
-                                            <div className='h-[14px] w-[80px] bg-gray-300 rounded mb-2'></div>
-                                            <div className='h-[14px] w-[100%] bg-gray-300 rounded mb-1'></div>
-                                            <div className='h-[14px] w-[90%] bg-gray-300 rounded mb-1'></div>
-                                            <div className='h-[14px] w-[70%] bg-gray-300 rounded'></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </>
-
-            }
+            </SkeletonHandoff>
 
 
 

@@ -22,6 +22,7 @@ import { MyContext } from '../../App';
 import HomeSliderSkeleton from '../../components/skeleton/BannerLoading';
 import HomeBannerV1 from '../../components/HomeSliderV2';
 import RandomCategorySections from '../../components/RandomCategorySections';
+import SkeletonHandoff from '../../components/skeleton/SkeletonHandoff';
 
 const Home = () => {
 
@@ -99,11 +100,13 @@ const Home = () => {
   return (
     <>
       <div className='min-h-[13vh]! sm:min-h-[30vh]! md:min-h-[50vh] lg:min-w-[65vh] relative'>
-        {
-          homeSlidesData?.length !== 0 ? <HomeSlider data={homeSlidesData} /> :  <HomeSliderSkeleton data={homeSlidesData} />
-        }
-       
-        
+        <SkeletonHandoff
+          loading={!homeSlidesData || homeSlidesData?.length === 0}
+          skeleton={<HomeSliderSkeleton data={homeSlidesData} />}
+          mobileMode="off"
+        >
+          <HomeSlider data={homeSlidesData} />
+        </SkeletonHandoff>
       </div>
 
     {
@@ -137,10 +140,16 @@ const Home = () => {
             </div>
         </div>
 
-        {
-          popularLoading ? <ProductSliderSkeleton items={6} /> :
-          popularProductsData?.length !== 0 && <ProductsSlider items={6} data={popularProductsData} />
-        }
+        <SkeletonHandoff
+          loading={popularLoading}
+          skeleton={<ProductSliderSkeleton items={6} />}
+          mobileMode="gentle"
+          mobileOverlay={true}
+        >
+          {
+            popularProductsData?.length !== 0 && <ProductsSlider items={6} data={popularProductsData} />
+          }
+        </SkeletonHandoff>
 
 
       </div>

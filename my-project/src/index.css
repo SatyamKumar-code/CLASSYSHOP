@@ -430,3 +430,134 @@ header{
     padding-right: 5px !important;
     padding-left: 5px !important;
 }
+
+/* =========================================================
+   Skeleton Handoff Transitions (Desktop & Mobile-Aware)
+   ========================================================= */
+@keyframes skeletonHandoffExit {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.985);
+        filter: blur(3px);
+    }
+}
+
+@keyframes skeletonHandoffEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.988);
+        filter: blur(3px);
+    }
+    55% {
+        opacity: 1;
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes skeletonHandoffGentle {
+    0% {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes skeletonHandoffItem {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.skeleton-handoff-root {
+    position: relative;
+}
+
+.skeleton-handoff-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+    animation: skeletonHandoffExit 400ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    will-change: opacity, transform;
+}
+
+.skeleton-handoff-content--enter {
+    animation: skeletonHandoffEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+.skeleton-handoff-content--gentle {
+    animation: skeletonHandoffGentle 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+.skeleton-handoff-stagger > * {
+    animation: skeletonHandoffItem 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skeleton-handoff-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.skeleton-handoff-stagger > *:nth-child(2) { animation-delay: 35ms; }
+.skeleton-handoff-stagger > *:nth-child(3) { animation-delay: 70ms; }
+.skeleton-handoff-stagger > *:nth-child(4) { animation-delay: 105ms; }
+.skeleton-handoff-stagger > *:nth-child(5) { animation-delay: 140ms; }
+.skeleton-handoff-stagger > *:nth-child(6) { animation-delay: 175ms; }
+.skeleton-handoff-stagger > *:nth-child(7) { animation-delay: 210ms; }
+.skeleton-handoff-stagger > *:nth-child(8) { animation-delay: 245ms; }
+.skeleton-handoff-stagger > *:nth-child(n+9) { animation-delay: 270ms; }
+
+/* Table row handoff (desktop only; disabled on mobile horizontal tables) */
+.handoff-table-active tr {
+    animation: skeletonHandoffGentle 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.handoff-table-active tr:nth-child(1) { animation-delay: 0ms; }
+.handoff-table-active tr:nth-child(2) { animation-delay: 35ms; }
+.handoff-table-active tr:nth-child(3) { animation-delay: 70ms; }
+.handoff-table-active tr:nth-child(4) { animation-delay: 105ms; }
+.handoff-table-active tr:nth-child(5) { animation-delay: 140ms; }
+.handoff-table-active tr:nth-child(n+6) { animation-delay: 170ms; }
+
+@media (max-width: 767px) {
+    .skeleton-handoff-overlay {
+        filter: none;
+        animation-duration: 280ms;
+    }
+    .skeleton-handoff-content--enter {
+        animation-name: skeletonHandoffGentle;
+        animation-duration: 300ms;
+    }
+    .skeleton-handoff-stagger > * {
+        animation: none;
+    }
+    .handoff-table-active tr {
+        animation: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-handoff-overlay,
+    .skeleton-handoff-content--enter,
+    .skeleton-handoff-content--gentle,
+    .skeleton-handoff-stagger > *,
+    .handoff-table-active tr {
+        animation: none !important;
+    }
+}

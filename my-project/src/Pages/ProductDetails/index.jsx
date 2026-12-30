@@ -6,6 +6,7 @@ import ProductsSlider from '../../components/ProductsSlider';
 import { ProductDetailsComponent } from '../../components/ProductDetails';
 import { fetchDataFromApi } from '../../utils/api';
 import ProductDetailsSkeleton from '../../components/skeleton/ProductDetailsSkeleton';
+import SkeletonHandoff from '../../components/skeleton/SkeletonHandoff';
 import { Reviews } from './reviews';
 import { useRef } from 'react';
 import { MyContext } from '../../App';
@@ -78,9 +79,11 @@ export const ProductDetails = () => {
   return (
     <>
       <section className='bg-white py-5'>
-        {isLoading ? (
-          <ProductDetailsSkeleton />
-        ) : (
+        <SkeletonHandoff
+          loading={isLoading}
+          skeleton={<ProductDetailsSkeleton />}
+          mobileMode="off"
+        >
           <>
             <div className='container flex flex-col lg:flex-row gap-0 lg:gap-8 items-start lg:items-center'>
               <div className='productZoomContainer w-full lg:w-[40%]'>
@@ -157,7 +160,7 @@ export const ProductDetails = () => {
 
             </div>
           </>
-        )}
+        </SkeletonHandoff>
 
         {
           relatedProductData?.length !== 0 &&

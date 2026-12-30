@@ -14,6 +14,7 @@ import { MyContext } from '../../App';
 import { SlCalender } from 'react-icons/sl';
 import { editData, fetchDataFromApi } from '../../utils/api';
 import UserTableSkeleton from '../../Components/Skeleton/UserTableSkeleton';
+import useHandoffState from '../../Components/Skeleton/useHandoffState';
 
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select'
@@ -55,10 +56,13 @@ const Users = () => {
     const [userData, setUserData] = useState([]);
     const [userTotalData, setUserTotalData] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
+    const [isFetching, setIsFetching] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     const [status, setStatus] = useState('');
 
     const context = useContext(MyContext);
+    const showSkeleton = isFetching || isLoading;
+    const isHandingOff = useHandoffState(showSkeleton);
 
 
     const handleChangePage = (event, newPage) => {
@@ -74,8 +78,11 @@ const Users = () => {
 
     const getUsers = () => {
         fetchDataFromApi('/api/user/getAllUsers').then((res) => {
-            setUserTotalData(res?.users);
-            setUserData(res?.users);
+            setUserTotalData(res?.users || []);
+            setUserData(res?.users || []);
+            setIsFetching(false);
+        }).catch(() => {
+            setIsFetching(false);
         })
     }
 
@@ -108,12 +115,7 @@ const Users = () => {
     }, [searchQuery, userTotalData])
 
     useEffect(() => {
-        setIsLoading(true);
         getUsers();
-        setTimeout(() => {
-            setIsLoading(false);
-        }, 500)
-
     },[])
 
     
@@ -175,9 +177,9 @@ const Users = () => {
                                 ))}
                             </TableRow>
                         </TableHead>
-                        <TableBody>
+                        <TableBody className={isHandingOff ? 'handoff-table-active' : ''}>
                             {
-                                isLoading === true ? (
+                                showSkeleton === true ? (
                                     <UserTableSkeleton rowsPerPage={rowsPerPage} />
                                 ) : userData?.length !== 0 ? userData?.slice(
                                     page * rowsPerPage,

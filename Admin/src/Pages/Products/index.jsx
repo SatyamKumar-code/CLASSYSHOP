@@ -24,6 +24,7 @@ import { fetchDataFromApi, deleteData, deleteMultipleData } from '../../utils/ap
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
 import TableSkeleton from '../../Components/Skeleton/TableSkeleton';
+import useHandoffState from '../../Components/Skeleton/useHandoffState';
 import Rating from '@mui/material/Rating';
 
 
@@ -75,6 +76,7 @@ const Products = () => {
     const [allProducts, setAllProducts] = useState([]);
 
     const context = useContext(MyContext);
+    const isHandingOff = useHandoffState(isLoading);
 
     useEffect(() => {
         getProducts();
@@ -375,7 +377,7 @@ const Products = () => {
                                 ))}
                             </TableRow>
                         </TableHead>
-                        <TableBody>
+                        <TableBody className={isHandingOff ? 'handoff-table-active' : ''}>
 
                             {
                                 isLoading === false ?

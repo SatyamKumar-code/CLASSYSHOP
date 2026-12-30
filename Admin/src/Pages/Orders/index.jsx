@@ -8,6 +8,8 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import { MyContext } from '../../App';
 import { Pagination } from '@mui/material';
+import Skeleton from '@mui/material/Skeleton';
+import useHandoffState from '../../Components/Skeleton/useHandoffState';
 
 const Orders = () => {
 
@@ -18,8 +20,10 @@ const Orders = () => {
   const [pageOrder, setPageOrder] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [totalOrdersData, setTotalOrdersData] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
 
   const context = useContext(MyContext);
+  const isHandingOff = useHandoffState(isLoading);
 
   const isShowOrderdProduct = (index) => {
     if (isOpenOrderdProduct === index) {
@@ -87,10 +91,14 @@ const Orders = () => {
   // Fetch paginated orders when not searching
   useEffect(() => {
     if(searchQuery === "") {
+      setIsLoading(true);
       fetchDataFromApi(`/api/order/order-lists?page=${pageOrder}&limit=5`).then((res) => {
         if (res?.error === false) {
           setOrders(res)
         }
+        setIsLoading(false);
+      }).catch(() => {
+        setIsLoading(false);
       })
     }
   }, [pageOrder, searchQuery, orderStatus])
@@ -176,10 +184,27 @@ const Orders = () => {
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className={isHandingOff ? 'handoff-table-active' : ''}>
 
           {
-            orders?.data?.length !== 0 && (searchQuery !== "" 
+            isLoading ? (
+              [...Array(5)].map((_, idx) => (
+                <tr key={idx} className="bg-white border-b">
+                  <td className="px-6 py-4"><Skeleton variant="circular" width={35} height={35} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={140} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={120} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={100} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={95} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={200} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={65} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={80} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={150} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={120} height={20} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="rounded" width={100} height={32} animation="wave" /></td>
+                  <td className="px-6 py-4"><Skeleton variant="text" width={90} height={20} animation="wave" /></td>
+                </tr>
+              ))
+            ) : orders?.data?.length !== 0 && (searchQuery !== "" 
               ? orders?.data?.slice(
                   (pageOrder - 1) * 5,
                   (pageOrder - 1) * 5 + 5

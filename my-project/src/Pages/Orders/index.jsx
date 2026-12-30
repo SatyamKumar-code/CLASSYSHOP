@@ -4,11 +4,15 @@ import Button from '@mui/material/Button';
 import { FaAngleDown, FaAngleUp } from 'react-icons/fa';
 import Badge from '../../components/Badge';
 import { fetchDataFromApi } from '../../utils/api';
+import Skeleton from '@mui/material/Skeleton';
+import useHandoffState from '../../components/skeleton/useHandoffState';
 
 const Orders = () => {
 
     const [isOpenOrderdProduct, setIsOpenOrderdProduct] = useState(null);
-    const [orders, setOrders] = useState([])
+    const [orders, setOrders] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const isHandingOff = useHandoffState(isLoading);
 
     const isShowOrderdProduct = (index) => {
         if (isOpenOrderdProduct === index) {
@@ -22,7 +26,10 @@ const Orders = () => {
         fetchDataFromApi('/api/order/order-list').then((res) => {
             if(res?.error === false){
                 setOrders(res?.data)
-            } 
+            }
+            setIsLoading(false);
+        }).catch(() => {
+            setIsLoading(false);
         })
     }, [])
 
@@ -77,12 +84,27 @@ const Orders = () => {
                                             </th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody className={isHandingOff ? 'handoff-table-active' : ''}>
 
                                         {
-                                            orders?.length !== 0 && orders?.map((order, index) => {
+                                            isLoading ? (
+                                                [...Array(4)].map((_, idx) => (
+                                                    <tr key={idx} className="bg-white border-b">
+                                                        <td className="px-6 py-4"><Skeleton variant="circular" width={35} height={35} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={140} height={20} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={120} height={20} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={100} height={20} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={95} height={20} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={220} height={20} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={65} height={20} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={80} height={20} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="rounded" width={80} height={24} animation="wave" /></td>
+                                                        <td className="px-6 py-4"><Skeleton variant="text" width={90} height={20} animation="wave" /></td>
+                                                    </tr>
+                                                ))
+                                            ) : orders?.length !== 0 && orders?.map((order, index) => {
                                                 return (
-                                                    <>
+                                                    <React.Fragment key={order?._id || index}>
                                                         <tr className="bg-white border-b">
                                                             <td className="px-6 py-4 font-[500]">
                                                                 <Button className='!w-[35px] !h-[35px] !min-w-[35px] !rounded-full !bg-[#f1f1f1]'
@@ -189,7 +211,7 @@ const Orders = () => {
                                                                 </tr>
                                                             )
                                                         }
-                                                    </>
+                                                    </React.Fragment>
                                                 )
                                             })
                                         }
