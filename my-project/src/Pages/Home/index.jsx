@@ -6,8 +6,7 @@ import AdsBannerSlider from '../../components/AdsBannerSlider';
 import AdsBannerSliderV2 from '../../components/AdsBannerSliderV2';
 import ProductSliderSkeleton from '../../components/skeleton/ProductSliderSkeleton';
 
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
+import TabPillGlide from '../../components/TabPillGlide';
 import ProductsSlider from '../../components/ProductsSlider';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -83,10 +82,6 @@ const Home = () => {
     });
   }, [context?.catData]);
 
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-
   const filterByCatId = (Id) => {
     setPopularLoading(true);
     fetchDataFromApi(`/api/product/getAllProductsByCatId/${Id}`).then((res) => {
@@ -121,22 +116,25 @@ const Home = () => {
             <p className='text-[12px] sm:text-[12px] md:text-[14px] lg:text-[14px] font-normal mb-0! mt-0!'>Do not miss the current offers until the end of March.</p>
           </div>
 
-            <div className='rightSec w-full lg:w-[60%]'>
-              <Tabs
-                value={value}
-                onChange={handleChange}
-                variant="scrollable"
-                scrollButtons="auto"
-                aria-label="scrollable auto tabs example"
-              >
-                {
-                  context?.catData?.length !== 0 && context?.catData?.map((cat, index) => {
-                    return (
-                      <Tab label={cat?.name} key={index} onClick={() => filterByCatId(cat?._id)} />
-                    )
-                  })
-                }
-              </Tabs>
+            <div className='rightSec w-full lg:w-[60%] min-w-0 flex justify-start lg:justify-end mt-2 lg:mt-0'>
+              {context?.catData?.length > 0 && (
+                <TabPillGlide
+                  scrollable
+                  ariaLabel="Popular product categories"
+                  activeId={value}
+                  onChange={(index) => {
+                    setValue(index);
+                    const selectedCat = context?.catData?.[index];
+                    if (selectedCat?._id) {
+                      filterByCatId(selectedCat._id);
+                    }
+                  }}
+                  tabs={context.catData.map((cat, index) => ({
+                    id: index,
+                    label: cat?.name,
+                  }))}
+                />
+              )}
             </div>
         </div>
 

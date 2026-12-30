@@ -257,12 +257,10 @@ input[type="text"]:disabled, input[type="email"]:disabled {
     0% {
         opacity: 1;
         transform: scale(1);
-        filter: blur(0px);
     }
     100% {
         opacity: 0;
         transform: scale(0.985);
-        filter: blur(3px);
     }
 }
 
@@ -270,16 +268,10 @@ input[type="text"]:disabled, input[type="email"]:disabled {
     0% {
         opacity: 0;
         transform: translateY(10px) scale(0.99);
-        filter: blur(3px);
-    }
-    55% {
-        opacity: 1;
-        filter: blur(0px);
     }
     100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        filter: blur(0px);
     }
 }
 
@@ -351,5 +343,84 @@ input[type="text"]:disabled, input[type="email"]:disabled {
     .skeleton-handoff-content--gentle,
     .handoff-table-active tr {
         animation: none !important;
+    }
+}
+
+/* =========================================================
+   Tab Pill Glide (Admin Segmented Pill Controls)
+   ========================================================= */
+.tab-pill-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    background: #f1f5f9;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.tab-pill-glider {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pill-part-cap-left,
+.pill-part-cap-right,
+.pill-part-mid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background: #3872fa;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.pill-part-mid {
+    width: 100px;
+    transform-origin: 0 50%;
+}
+
+.tab-pill-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 220ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tab-pill-btn.is-active {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .tab-pill-btn {
+        padding: 6px 13px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-pill-glider {
+        transition: none !important;
     }
 }

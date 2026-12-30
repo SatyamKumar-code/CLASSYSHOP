@@ -7,6 +7,7 @@ import { ProductDetailsComponent } from '../../components/ProductDetails';
 import { fetchDataFromApi } from '../../utils/api';
 import ProductDetailsSkeleton from '../../components/skeleton/ProductDetailsSkeleton';
 import SkeletonHandoff from '../../components/skeleton/SkeletonHandoff';
+import TabPillGlide from '../../components/TabPillGlide';
 import { Reviews } from './reviews';
 import { useRef } from 'react';
 import { MyContext } from '../../App';
@@ -95,23 +96,22 @@ export const ProductDetails = () => {
               </div>
             </div>
 
-            <div className='container pt-10'>
-              <div className='flex gap-8 mb-5'>
-                <span className={`link text-[17px] cursor-pointer font-medium ${activeTab === 0 ? 'text-primary border-b-2 border-[#ff5252]' : ''}`}
-                  onClick={() => setActiveTab(0)}>
-                  Description
-                </span>
-                <span className={`link text-[17px] cursor-pointer font-medium ${activeTab === 1 ? 'text-primary border-b-2 border-[#ff5252]' : ''}`}
-                  onClick={() => setActiveTab(1)}
-                  ref={reviewSec}
-                >
-                  Reviews ({reviewsCount})
-                </span>
+            <div className='container pt-10' ref={reviewSec}>
+              <div className='mb-5'>
+                <TabPillGlide
+                  ariaLabel="Product details tabs"
+                  activeId={activeTab}
+                  onChange={(id) => setActiveTab(id)}
+                  tabs={[
+                    { id: 0, label: 'Description' },
+                    { id: 1, label: `Reviews (${reviewsCount})` },
+                  ]}
+                />
               </div>
 
               {
                 activeTab === 0 && (
-                  <div className='shadow-md w-full pl-2 pr-0 sm:px-8 py-0 lg:py-5 rounded-md text-[14px] sm:text-[15px] lg:text-[16px] leading-6'>
+                  <div className='tab-panel-glide-enter shadow-md w-full pl-2 pr-0 sm:px-8 py-0 lg:py-5 rounded-md text-[14px] sm:text-[15px] lg:text-[16px] leading-6'>
                     {productData?.description && productData.description.length > (context?.windowWidth < 922 ? 700 : 1200) ? (
                       <>
                         <p className='mt-3 pr-10 mb-5'>
@@ -149,7 +149,7 @@ export const ProductDetails = () => {
 
           {
             activeTab === 1 && (
-              <div className='shadow-none lg:shadow-md w-full sm:w-[80%] pl-2 pr-0 sm:pr-0 sm:pl-2 lg:py-5 rounded-md'>
+              <div className='tab-panel-glide-enter shadow-none lg:shadow-md w-full sm:w-[80%] pl-2 pr-0 sm:pr-0 sm:pl-2 lg:py-5 rounded-md'>
                 {
                   productData?.length!==0 && <Reviews productId={productData?._id} setReviewsCount={setReviewsCount} /> 
                 }

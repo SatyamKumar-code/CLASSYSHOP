@@ -7,6 +7,7 @@ import ProductItemListView from '../../components/ProductItemListView';
 import ProductLoadingGrid from '../../components/skeleton/ProductLoadingGrid';
 import SkeletonHandoff from '../../components/skeleton/SkeletonHandoff';
 import useHandoffState from '../../components/skeleton/useHandoffState';
+import TabPillGlide from '../../components/TabPillGlide';
 import Button from '@mui/material/Button';
 import { IoGridSharp } from 'react-icons/io5';
 import { LuMenu } from 'react-icons/lu';
@@ -89,16 +90,16 @@ const SearchPage = () => {
                     <div className='rightContent w-full lg:w-[80%] py-3'>
                         <div className='bg-[#f1f1f1] p-2 w-full mb-4 rounded-md flex items-center justify-between sticky top-[138px] z-60'> 
                             <div className='col1 flex items-center itemViewActions'>
-                                <Button className={`!w-[40px] !h-[40px] !min-w-[40px] !rounded-full !text-[#000] ${itemView === 'list' && 'active'}`}
-                                    onClick={()=>setItemView('list')}
-                                >
-                                    <LuMenu className='text-[16px] text-[rgba(0,0,0,0.7)]' />
-                                </Button>
-                                <Button className={`!w-[40px] !h-[40px] !min-w-[40px] !rounded-full !text-[#000] ${itemView === 'grid' && 'active'}`}
-                                    onClick={()=>setItemView('grid')}
-                                >
-                                    <IoGridSharp className='text-[14px] text-[rgba(0,0,0,0.7)]' />
-                                </Button>
+                                <TabPillGlide
+                                    variant="compact"
+                                    ariaLabel="View mode"
+                                    activeId={itemView}
+                                    onChange={(view) => setItemView(view)}
+                                    tabs={[
+                                        { id: 'list', ariaLabel: 'List view', icon: <LuMenu className='text-[16px]' /> },
+                                        { id: 'grid', ariaLabel: 'Grid view', icon: <IoGridSharp className='text-[14px]' /> },
+                                    ]}
+                                />
                                 <span className='text-[14px] hidden sm:block md:block lg:block font-[500] pl-3 text-[rgba(0,0,0,0.7)]'>There are {productsData?.products?.length !== 0 ? productsData?.products?.length : 0} products.</span>
 
                             </div>

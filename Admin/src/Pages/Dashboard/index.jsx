@@ -10,6 +10,7 @@ import Products from '../Products';
 import Orders from '../Orders';
 import DashboardBoxesSkeleton from '../../Components/Skeleton/DashboardBoxesSkeleton';
 import SkeletonHandoff from '../../Components/Skeleton/SkeletonHandoff';
+import TabPillGlide from '../../Components/TabPillGlide';
 
 
 const Dashboard = () => {
@@ -23,6 +24,7 @@ const Dashboard = () => {
   const [ordersCount, setOrdersCount] = useState(null);
 
   const [chartData, setChartData] = useState([]);
+  const [chartTab, setChartTab] = useState('sales');
 
   const context = useContext(MyContext);
 
@@ -150,17 +152,28 @@ const Dashboard = () => {
           <h2 className='text-[18px] font-[600]'>Total User & Total Sales</h2>
         </div>
 
-        <div className='flex items-center px-5 py-5 pt- gap-5'>
-
-          <span className='flex items-center gap-1 text-[15px] cursor-pointer' onClick={getTotalSalesByYear}>
-            <span className='block w-[8px] h-[8px] rounded-full bg-[#16a34a]'></span>
-            Total Sales
-          </span>
-          
-          <span className='flex items-center gap-1 text-[15px] cursor-pointer' onClick={getTotalUsersByYear}>
-            <span className='block w-[8px] h-[8px] rounded-full bg-[#0858f7]'></span>
-            Total Users
-          </span>
+        <div className='flex items-center px-5 py-4'>
+          <TabPillGlide
+            ariaLabel="Chart metric selector"
+            activeId={chartTab}
+            onChange={(tab) => {
+              setChartTab(tab);
+              if (tab === 'sales') getTotalSalesByYear();
+              else getTotalUsersByYear();
+            }}
+            tabs={[
+              {
+                id: 'sales',
+                label: 'Total Sales',
+                icon: <span className='block w-[8px] h-[8px] rounded-full bg-[#16a34a] ring-1 ring-white/80' />,
+              },
+              {
+                id: 'users',
+                label: 'Total Users',
+                icon: <span className={`block w-[8px] h-[8px] rounded-full ${chartTab === 'users' ? 'bg-white' : 'bg-[#0858f7]'}`} />,
+              },
+            ]}
+          />
         </div>
 
         {

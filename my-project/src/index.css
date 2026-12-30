@@ -6,7 +6,7 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     font-family: "Montserrat", sans-serif;
     font-optical-sizing: auto;
     background: #f5f0f0;
@@ -438,29 +438,21 @@ header{
     0% {
         opacity: 1;
         transform: scale(1);
-        filter: blur(0px);
     }
     100% {
         opacity: 0;
         transform: scale(0.985);
-        filter: blur(3px);
     }
 }
 
 @keyframes skeletonHandoffEnter {
     0% {
         opacity: 0;
-        transform: translateY(12px) scale(0.988);
-        filter: blur(3px);
-    }
-    55% {
-        opacity: 1;
-        filter: blur(0px);
+        transform: translateY(10px) scale(0.99);
     }
     100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        filter: blur(0px);
     }
 }
 
@@ -558,6 +550,193 @@ header{
     .skeleton-handoff-content--gentle,
     .skeleton-handoff-stagger > *,
     .handoff-table-active tr {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   Tab Pill Glide (MUI Tabs + Segmented Pill Controls)
+   ========================================================= */
+.tab-pill-glide-tabs .MuiTabs-flexContainer {
+    gap: 4px;
+    padding: 4px 0;
+}
+
+.tab-pill-glide-tabs .MuiTabs-indicator {
+    height: 34px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    border-radius: 9999px !important;
+    background-color: #ff5252 !important;
+    box-shadow: 0 4px 12px rgba(255, 82, 82, 0.28);
+    z-index: 0 !important;
+    transition: left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                width 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.tab-pill-glide-tabs .MuiTab-root {
+    position: relative;
+    z-index: 1;
+    min-height: 34px !important;
+    padding: 6px 16px !important;
+    border-radius: 9999px !important;
+    text-transform: capitalize !important;
+    font-weight: 500 !important;
+    color: #3e3e3e !important;
+    transition: color 220ms ease !important;
+}
+
+.tab-pill-glide-tabs .MuiTab-root.Mui-selected {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.tab-pill-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    background: #f3f4f6;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.tab-pill-track--compact {
+    padding: 3px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.tab-pill-track--scrollable {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tab-pill-track--scrollable::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-pill-glider {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 0;
+    height: 34px;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transform: translateY(-50%);
+}
+
+.tab-pill-glider {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pill-part-cap-left,
+.pill-part-cap-right,
+.pill-part-mid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background: #ff5252;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.pill-part-mid {
+    width: 100px;
+    transform-origin: 0 50%;
+}
+
+.nav-tab-active,
+.nav-tab-active:hover {
+    color: #ffffff !important;
+}
+
+.tab-pill-track--compact .tab-pill-glider {
+    top: 3px;
+    bottom: 3px;
+}
+
+.tab-pill-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 18px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 500;
+    color: #4b5563;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tab-pill-track--compact .tab-pill-btn {
+    padding: 7px 11px;
+    font-size: 14px;
+}
+
+.tab-pill-btn.is-active {
+    color: #ffffff;
+}
+
+@keyframes tabPanelGlideEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-panel-glide-enter {
+    animation: tabPanelGlideEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 767px) {
+    .tab-pill-glide-tabs .MuiTabs-indicator {
+        height: 30px !important;
+    }
+    .tab-pill-glide-tabs .MuiTab-root {
+        min-height: 30px !important;
+        padding: 4px 12px !important;
+    }
+    .tab-pill-btn {
+        padding: 6px 14px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-pill-glide-tabs .MuiTabs-indicator,
+    .tab-pill-glider,
+    .nav-pill-glider {
+        transition: none !important;
+    }
+    .tab-panel-glide-enter {
         animation: none !important;
     }
 }
