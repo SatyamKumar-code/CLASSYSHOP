@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from "react-router-dom"
 import Search from '../Search';
 import Badge from '@mui/material/Badge';
@@ -37,6 +37,29 @@ const Header = () => {
     const [anchorEl, setAnchorEl] = useState(null);
     const open = Boolean(anchorEl);
     const [isOpenCatPanel, setIsOpenCatPanel] = useState(false);
+    const searchPanelRef = useRef(null);
+
+    useEffect(() => {
+        if (!context?.openSearchPanel || context?.windowWidth > 922) return;
+
+        const handleOutsideClick = (e) => {
+            if (
+                searchPanelRef.current &&
+                !searchPanelRef.current.contains(e.target) &&
+                !e.target.closest('.mobileNav')
+            ) {
+                context?.setOpenSearchPanel(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleOutsideClick);
+        document.addEventListener('touchstart', handleOutsideClick);
+
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('touchstart', handleOutsideClick);
+        };
+    }, [context?.openSearchPanel, context?.windowWidth]);
 
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
@@ -100,7 +123,7 @@ const Header = () => {
                         <Link to={"/"}><img src='/logo.jpg' /></Link>
                     </div>
 
-                    <div className={`col2 fixed top-0 left-0 w-full lg:w-[45%] lg:static p-2 lg:p-0 z-50 bg-white lg:bg-transparent ${context?.windowWidth > 922 && 'block!'} ${context?.openSearchPanel === true ? 'block' : 'hidden'}`}>
+                    <div ref={searchPanelRef} className={`col2 mobileSearchPanel fixed top-0 left-0 w-full lg:w-[45%] lg:static p-2 lg:p-0 z-50 bg-white lg:bg-transparent ${context?.windowWidth > 922 ? 'desktopSearchOpen block!' : 'block'} ${context?.openSearchPanel === true ? 'open' : ''}`}>
                         <Search />
                     </div>
 

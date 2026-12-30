@@ -1,1 +1,52 @@
 .searchBox input::placeholder{color: #373737}
+
+.searchBox {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease;
+}
+
+.searchBox:focus-within {
+    transform: scale(1.01);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.searchBox button svg {
+    transition: transform 0.25s ease;
+}
+
+.searchBox:focus-within button svg {
+    transform: scale(1.1);
+}
+
+@media only screen and (max-width: 922px) {
+    .mobileSearchPanel:not(.desktopSearchOpen) {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-18px) scaleX(0.35) scaleY(0.8);
+        transform-origin: center top;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.25s ease,
+                    visibility 0.35s ease;
+    }
+
+    .mobileSearchPanel:not(.desktopSearchOpen).open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scaleX(1) scaleY(1);
+    }
+
+    .mobileSearchPanel:not(.desktopSearchOpen) .searchBox {
+        transform: scaleX(0.92);
+        opacity: 0.7;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+                    opacity 0.25s ease 0.04s,
+                    box-shadow 0.25s ease;
+    }
+
+    .mobileSearchPanel:not(.desktopSearchOpen).open .searchBox {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}

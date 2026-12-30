@@ -53,7 +53,7 @@ const MobileNav = () => {
         }
 
         <Button className='flex-col w-10! min-w-10! capitalize! text-gray-700!'
-            onClick={() => context?.setOpenSearchPanel(true)}
+            onClick={() => context?.setOpenSearchPanel(!context?.openSearchPanel)}
         >
             <IoSearch size={18} />
             <span className='text-[12px]'>Search</span>

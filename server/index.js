@@ -17,6 +17,12 @@ import blogRouter from './router/blog.route.js';
 import orderRouter from './router/order.route.js';
 import bannerV2Router from './router/bannerV2.route.js';
 import bannerV1Router from './router/bannerV1.route.js';
+import dns from "dns";
+
+dns.setServers([
+    "8.8.8.8",
+    "8.8.4.4"
+]);
 
 const app = express();
 app.use(cors());

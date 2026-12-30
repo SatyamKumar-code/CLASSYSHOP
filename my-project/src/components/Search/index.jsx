@@ -2,7 +2,7 @@ import React from 'react';
 import '../Search/style.css';
 import Button from '@mui/material/Button';
 import { IoSearch } from "react-icons/io5";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useContext } from 'react';
 import { MyContext } from '../../App';
 import { postData } from '../../utils/api';
@@ -13,9 +13,19 @@ const Search = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [isloading, setIsLoading] = useState(false);
+  const inputRef = useRef(null);
 
   const context = useContext(MyContext);
   const history = useNavigate();
+
+  useEffect(() => {
+    if (context?.openSearchPanel === true && context?.windowWidth <= 922) {
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [context?.openSearchPanel, context?.windowWidth]);
 
   const onChangeInput = (e) => {
     setSearchQuery(e.target.value);
@@ -70,6 +80,7 @@ const Search = () => {
   return (
     <div className='searchBox w-[100%] h-[50%] bg-[#e5e5e5] rounded-[5px] relative p-2'>
         <input 
+          ref={inputRef}
           type='text' 
           placeholder='Search for products...' 
           className='w-full h-[35px] focus:outline-none bg-inherit p-2 text-[15px]'
